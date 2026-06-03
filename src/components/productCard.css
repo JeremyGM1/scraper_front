@@ -1,0 +1,33 @@
+.product-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-card__nombre {
+  font-weight: 600;
+  margin: 0;
+}
+
+.product-card__precio {
+  font-weight: 600;
+  margin: 0;
+}
+
+.product-card__inventario {
+  font-weight: 600;
+  margin: 0;
+}
+
+.product-card__stock {
+  font-weight: 600;
+  margin: 0;
+}
+
+.product-card__price {
+  font-weight: 600;
+  margin: 0;
+}

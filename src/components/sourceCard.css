@@ -1,0 +1,23 @@
+.source-card{
+  margin-bottom: 32px;
+}
+
+.source-card__title{
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.source-card__empty{
+  color:#999;
+  font-size: 0.9rem;
+}
+
+.source-card__grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
