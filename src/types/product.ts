@@ -1,3 +1,6 @@
+import type { ICatekomProduct } from "./catekom_product";
+import type { IAgrocostaProduct } from "./agrocosta_product";
+
 export interface IProduct {
   Referencia: string;
   Nombre: string;
@@ -5,3 +8,5 @@ export interface IProduct {
   Precio: string;
   Inventario?: number;
 }
+
+export type AnyProduct = IProduct | IAgrocostaProduct | ICatekomProduct;

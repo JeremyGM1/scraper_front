@@ -24,10 +24,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,8 +46,7 @@
   }
 }
 
-#root {
-  width: 1126px;
+#root {  
   max-width: 100%;
   margin: 0 auto;
   text-align: center;

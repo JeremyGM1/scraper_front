@@ -1,13 +1,22 @@
-import { type IProduct } from "../types/product";
-import "./sourceCard.css";
+import { type AnyProduct } from "../types/product";
+import AgrocostaCard from "./agrocostaCard";
+import CatekomCard from "./catekomCard";
 import ProductCard from "./productCard";
+import "./sourceCard.css";
+
+const cardComponents: Record<string, React.ComponentType<{ product: AnyProduct }>> = {
+  agrocosta: AgrocostaCard,
+  catekom: CatekomCard,
+};
 
 interface Props {
   source: string;
-  products: IProduct[];
+  products: AnyProduct[];
 }
 
 function SourceCard({ source, products }: Props) {
+  const CardComponent = cardComponents[source] ?? ProductCard;
+
   return (
     <div className="source-card">
       <h2 className="source-card__title">{source}</h2>
@@ -16,7 +25,7 @@ function SourceCard({ source, products }: Props) {
       ) : (
         <div className="source-card__grid">
           {products.map((product, index) => (
-            <ProductCard key={index} product={product} />
+            <CardComponent key={index} product={product} />
           ))}
         </div>
       )}
