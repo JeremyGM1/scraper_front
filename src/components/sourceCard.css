@@ -21,3 +21,14 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
+
+.product-card-wrapper {
+  position: relative;
+}
+
+.product-card-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+}

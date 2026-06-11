@@ -1,3 +1,23 @@
 .search-bar {
   width: 30%;
+  display: flex;
+  gap: 8px;
+  align-items: center;  
+}
+
+.search-bar > .MuiTextField-root {
+  flex: 1;
+}
+
+.search-bar .MuiInputBase-root {
+  min-height: 40px;
+}
+
+.search-bar .MuiButton-root {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.search-bar .MuiOutlinedInput-root {
+  padding: 0;
 }
