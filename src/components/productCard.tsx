@@ -8,16 +8,14 @@ interface Props {
 }
 
 function ProductCard({ product }: Props) {
-  const p = product as IProduct;  
-
   return (
     <Card sx={{ minWidth: 275 }}>
       <CardContent  sx={{ display: 'flex', flexDirection: 'column', gap: 0.5}}>        
-        <Field label="Referencia" value={p.Referencia} />
-        <Field label="Nombre" value={p.Nombre} />
-        <Field label="Marca" value={p.Marca} />
-        <Field label="Inventario" value={p.Inventario ?? 'N/A'} />
-        <Field label="Precio" value={p.Precio} />        
+        <Field label="Referencia" value={product.Referencia} />
+        <Field label="Nombre" value={product.Nombre} />
+        <Field label="Marca" value={product.Marca} />
+        <Field label="Inventario" value={product.Inventario ?? 'N/A'} />
+        <Field label="Precio" value={product.Precio} />        
       </CardContent>
     </Card>
   );

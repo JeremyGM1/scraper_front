@@ -1,38 +1,37 @@
 import { type AnyProduct } from "../types/product";
 import AgrocostaCard from "./agrocostaCard";
 import CatekomCard from "./catekomCard";
+import ParteequiposCard from "./parteequiposCard";
 import ProductCard from "./productCard";
 import Button from "@mui/material/Button";
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import "./sourceCard.css";
+import { SOURCE_LABELS } from "../constants/sourceLabels";
 
 const cardComponents: Record<string, React.ComponentType<{ product: AnyProduct }>> = {
   agrocosta: AgrocostaCard,
   catekom: CatekomCard,
+  parteequipos: ParteequiposCard,
 };
-
-const sourceLabels: Record<string, string> = {
-  retrotrac: "Bodega A",
-  parteequipos: "Bodega B",
-  agrocosta: "Bodega C",
-  catekom: "Bodega D",
-}
 
 interface Props {
   source: string;
   products?: AnyProduct[];
+  error?: string;
 }
 
-function SourceCard({ source, products = [] }: Props) {
+function SourceCard({ source, products = [], error }: Props) {
   const CardComponent = cardComponents[source] ?? ProductCard;
-  const displayName = sourceLabels[source] ?? source;
+  const displayName = SOURCE_LABELS[source] ?? source;
 
   return (
     <div className="source-card">      
       <h2 className="source-card__title">{displayName}</h2>
-      {products.length === 0 ? (
+      { error ? (
+        <p className="source-card__error">Error al buscar: { error }</p>
+      ) : (products?.length ?? 0) === 0 ? (        
         <p className="source-card__empty">No se encontraron resultados</p>
-      ) : (
+      ) : (    
         <div className="source-card__grid">
           {products.map((product, index) => (
             <div key={index} className="product-card-wrapper">
