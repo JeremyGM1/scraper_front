@@ -71,3 +71,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.source-card__loading {
+  color: #888;
+  font-style: italic;
+}

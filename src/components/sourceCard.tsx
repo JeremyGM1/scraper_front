@@ -18,16 +18,19 @@ interface Props {
   source: string;
   products?: AnyProduct[];
   error?: string;
+  pending?: boolean;
 }
 
-function SourceCard({ source, products = [], error }: Props) {
+function SourceCard({ source, products = [], error, pending = false }: Props) {
   const CardComponent = cardComponents[source] ?? ProductCard;
   const displayName = SOURCE_LABELS[source] ?? source;
 
   return (
     <div className="source-card">      
       <h2 className="source-card__title">{displayName}</h2>
-      { error ? (
+      { pending ? (
+        <p className="source-card__loading">Buscando...</p>
+      ) : error ? (
         <p className="source-card__error">Error al buscar: { error }</p>
       ) : (products?.length ?? 0) === 0 ? (        
         <p className="source-card__empty">No se encontraron resultados</p>
